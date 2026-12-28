@@ -36,6 +36,8 @@ pre{margin:0;font-size:14px;line-height:1.65;tab-size:4}
 kbd{font-size:12px;border:1px solid var(--line2);border-radius:4px;padding:0 5px;color:var(--ink3);background:var(--bg)}
 img{max-width:100%}
 .skip{position:fixed;left:12px;top:-60px;z-index:60;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:6px}.skip:focus{top:12px}
+/* 全站唯一的标注：重点用红色下划线 */
+mark{background:none;color:inherit;text-decoration:underline 2px var(--red);text-underline-offset:.3em;text-decoration-skip-ink:none}mark code{background:none;padding:0}.meta mark{color:var(--ink);font-weight:500}
 .muted{color:var(--ink3)}.small{font-size:14px}
 
 /* 侧栏 */
@@ -164,7 +166,7 @@ aside.trap code,aside.tip code{background:light-dark(#0000000d,#ffffff14)}
 .list{border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .list>h3{font-size:14px;font-weight:500;background:var(--bg2);padding:8px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}.list>h3 span{color:var(--ink3);font-weight:400}.list>*+h3{border-top:1px solid var(--line)}
 .it{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 16px;color:var(--ink);font-size:14.5px;width:100%;text-align:left;line-height:1.4}.it+.it{border-top:1px solid var(--line)}a.it:hover,button.it:hover{background:var(--bg2);text-decoration:none}
-.it svg{width:16px;height:16px;flex:none;color:var(--ink3)}.it .ok{color:var(--ok)}.it .no{color:var(--red)}.it .t{flex:1;overflow:hidden;text-overflow:ellipsis}.it .x{color:var(--ink3);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42%;text-align:right}
+.it span:has(>svg){display:flex;flex:none}.it svg{width:16px;height:16px;flex:none;color:var(--ink3)}.it .ok{color:var(--ok)}.it .no{color:var(--red)}.it .t{flex:1;overflow:hidden;text-overflow:ellipsis}.it .x{color:var(--ink3);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42%;text-align:right}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 16px;align-items:center}.filters select{font-size:14px;min-height:36px;padding:4px 8px}.filters .cnt{margin-left:auto;font-size:14px;color:var(--ink3)}
 .lv{display:inline-flex;gap:2px;align-items:flex-end;height:12px;flex:none}.lv i{width:3px;background:var(--line2);border-radius:1px}.lv i:nth-child(1){height:5px}.lv i:nth-child(2){height:8px}.lv i:nth-child(3){height:12px}.lv i.on{background:var(--ink2)}
 
@@ -183,10 +185,9 @@ aside.trap code,aside.tip code{background:light-dark(#0000000d,#ffffff14)}
 .score{font-size:52px;font-weight:600;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}.score small{font-size:20px;color:var(--ink3);font-weight:400;letter-spacing:0}
 
 /* 总览 */
-.exambar{display:flex;align-items:center;gap:4px 14px;margin-bottom:32px;padding:14px 18px;border-radius:10px;background:light-dark(#ffe43d,#4a4212);color:var(--ink);font-size:15px;line-height:1.5}.exambar b{flex:none;font-weight:600}.exambar span{flex:1;min-width:0}.exambar svg{width:18px;height:18px;flex:none}.exambar:hover{text-decoration:none;background:light-dark(#fbd91f,#5a5118)}
-#side .exam{background:light-dark(#ffe43d,#4a4212);color:var(--ink);font-weight:500;margin-bottom:6px}#side .exam:hover{background:light-dark(#fbd91f,#5a5118)}
+#side .exam{border:1px solid var(--ink);color:var(--ink);font-weight:500;margin-bottom:6px}
 .hero{display:grid;gap:28px}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:10px}.facts>div{padding:14px 18px}.facts>div+div{border-left:1px solid var(--line)}.facts b{display:block;font-size:20px;letter-spacing:-.01em;line-height:1.4}.facts span{font-size:13.5px;color:var(--ink3);line-height:1.5;display:block}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:10px}.facts>div{padding:14px 18px}.facts>div+div{border-left:1px solid var(--line)}.facts b{display:block;font-size:20px;letter-spacing:-.01em;line-height:1.4}.facts span{font-size:13.5px;color:var(--ink3);line-height:1.5;display:block}
 .blk{margin-top:56px}.blk>h2{margin-bottom:6px}.blk>p{color:var(--ink2);margin-bottom:18px;max-width:44em}
 .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}.steps>div{padding:14px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.65}.steps>div>b:first-child{display:block}
 .chs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ch{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;padding:16px;border:1px solid var(--line);border-radius:10px;color:var(--ink);align-content:start}.ch:hover{border-color:var(--ink3);text-decoration:none}.ch .ring{margin-top:5px}.ch b{font-size:15.5px}.ch p{grid-column:2;font-size:14px;color:var(--ink2);line-height:1.6}.ch small{grid-column:2;font-size:13px;color:var(--ink3);margin-top:4px}
@@ -220,9 +221,8 @@ html{scroll-padding-top:68px}
 body.nav #side{transform:none;visibility:visible}body.nav #veil{display:block;position:fixed;inset:0;background:#0006;z-index:35}
 main{margin-left:0;padding:28px 16px 96px}
 .exbar{top:52px}.eq{scroll-margin-top:130px}
-.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts>div:nth-child(3){border-left:0}.facts>div:nth-child(n+3){border-top:1px solid var(--line)}
 .bt,.seg button,.ans{min-height:40px}.st-bar .ib{width:42px;height:42px}}
-@media(max-width:600px){.exambar{flex-wrap:wrap}.exambar b{flex:1}.exambar svg{order:1}.exambar span{order:2;flex:0 0 100%}.chs,.steps{grid-template-columns:minmax(0,1fr)}.quick li{grid-template-columns:minmax(0,1fr)}.it .x{display:none}.blk{margin-top:44px}.sec{margin-top:36px;padding-top:36px}.cb>header .seg{order:3}th,td{padding-right:12px}.prose .scroll table{min-width:480px}}
+@media(max-width:600px){.chs,.steps{grid-template-columns:minmax(0,1fr)}.quick li{grid-template-columns:minmax(0,1fr)}.it .x{display:none}.blk{margin-top:44px}.sec{margin-top:36px;padding-top:36px}.cb>header .seg{order:3}th,td{padding-right:12px}.prose .scroll table{min-width:480px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 </style>
@@ -262,6 +262,7 @@ function h(tag, props, ...kids) {
 function add(e, kids) { for (const k of [].concat(kids)) { if (k == null || k === false) continue; Array.isArray(k) ? add(e, k) : e.append(k); } return e; }
 const svg = (inner, vb = '0 0 16 16', extra = '') => `<svg viewBox="${vb}" ${extra} aria-hidden="true">${inner}</svg>`;
 const IC = {
+  fn: '<path d="M6 3C4 3 5 7.6 3 8c2 .4 1 5 3 5M10 3c2 0 1 4.6 3 5-2 .4-1 5-3 5"/>',
   github: '<path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" fill="currentColor" stroke="none"/>',
   home: '<path d="M2.5 7 8 2.5 13.5 7v6.5h-4V10h-3v3.5h-4z"/>', list: '<path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01"/>',
   clock: '<circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/>', redo: '<path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3"/>', warn: '<path d="M8 2.5 14 13H2zM8 6.5v3M8 11.3h.01"/>',
@@ -600,6 +601,17 @@ function qReview(q) {
 }
 const lvl = n => `<span class="lv" title="难度 ${n} / 3" role="img" aria-label="难度 ${n}">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
 const stat = q => { const r = st.q[q.id]; return !r ? `<span title="没做过">${ic('todo')}</span>` : r.ok ? `<span class="ok" title="做对了">${ic('ok')}</span>` : `<span class="no" title="做错了">${ic('no')}</span>`; };
+
+// ---------- 侧栏和外观（两个版本共用，各自提供 side() 和 curNav） ----------
+const ring = p => `<svg class="ring${p >= 1 ? ' full' : ''}" viewBox="0 0 16 16" aria-hidden="true"><circle class="a" cx="8" cy="8" r="6"/>${p > 0 ? `<circle class="b" cx="8" cy="8" r="6" stroke-dasharray="${(37.7 * p).toFixed(1)} 40"/>` : ''}</svg>`;
+const sideFoot = () => h('div.foot', null, h('a.nv', { href: GITHUB, target: '_blank', rel: 'noopener', html: ic('github') + '<span>GitHub 主页</span>' }), h('button.nv', { type: 'button', style: 'width:100%', onclick: theme, html: ic('theme') + `<span>${{ '': '跟随系统', light: '浅色', dark: '深色' }[st.theme]}外观</span>` }));
+function applyTheme() { const r = document.documentElement; if (st.theme) r.dataset.theme = st.theme; }
+function theme() { st.theme = { '': 'light', light: 'dark', dark: '' }[st.theme]; if (!st.theme) delete document.documentElement.dataset.theme; applyTheme(); save(); side(curNav); }
+function navOpen() { document.body.classList.add('nav'); $('#menu').setAttribute('aria-expanded', 'true'); $('#side a').focus(); }
+function navClose() { document.body.classList.remove('nav'); $('#menu').setAttribute('aria-expanded', 'false'); }
+$('#menu').onclick = navOpen; $('#veil').onclick = navClose;
+$('#skip').onclick = e => { e.preventDefault(); $('#main').focus(); };
+addEventListener('keydown', e => { if (e.key === 'Escape') navClose(); });
 
 // ---------- 交互演示：每个函数收到一个空容器 b，往里放控件和结果 ----------
 // 把 JS 的数写成 Python 的样子
@@ -1044,7 +1056,6 @@ const secKey = (n, i) => n + '-' + i;
 const chDone = c => c.secs.filter((_, i) => st.sec[secKey(c.n, i)]).length;
 const chQs = n => DATA.qs.filter(q => q.ch === n);
 const badQs = () => DATA.qs.filter(q => st.q[q.id] && st.q[q.id].bad);
-const ring = p => `<svg class="ring${p >= 1 ? ' full' : ''}" viewBox="0 0 16 16" aria-hidden="true"><circle class="a" cx="8" cy="8" r="6"/>${p > 0 ? `<circle class="b" cx="8" cy="8" r="6" stroke-dasharray="${(37.7 * p).toFixed(1)} 40"/>` : ''}</svg>`;
 const PPTSET = ['p1-rev', 'p1-bit', 'p2-lolli', 'p2-shallow', 'p2-swap', 'p3-abc', 'p3-madoffg', 'p4-ref', 'p4-cf', 'p4-pc', 'p5-first2', 'p5-first0'];
 const tmp = h('div');
 // 从各章正文里抽出提示框
@@ -1067,24 +1078,18 @@ function side(cur) {
     h('a.nv.exam', { href: EXAM, html: ic('next') + '<span>考前精简版</span>' }),
     ...NAV.map(([id, i, t]) => nv(id, ic(i), t, id === 'mistakes' ? bad : id === 'mock' && st.exam && !st.exam.end ? '进行中' : 0)),
     h('h2', null, '章节'), ...DATA.ch.map(c => nv('ch' + c.n, ring(chDone(c) / c.secs.length), `${c.n}. ${c.title}`)),
-    h('div.foot', null, h('a.nv', { href: GITHUB, target: '_blank', rel: 'noopener', html: ic('github') + '<span>GitHub 主页</span>' }), h('button.nv', { type: 'button', style: 'width:100%', onclick: theme, html: ic('theme') + `<span>${{ '': '跟随系统', light: '浅色', dark: '深色' }[st.theme]}外观</span>` })));
+    sideFoot());
   $$('#side a').forEach(a => a.addEventListener('click', navClose));
 }
-function applyTheme() { const r = document.documentElement; if (st.theme) r.dataset.theme = st.theme; }
-function theme() { st.theme = { '': 'light', light: 'dark', dark: '' }[st.theme]; if (!st.theme) delete document.documentElement.dataset.theme; applyTheme(); save(); side(curNav); }
-function navOpen() { document.body.classList.add('nav'); $('#menu').setAttribute('aria-expanded', 'true'); $('#side a').focus(); }
-function navClose() { document.body.classList.remove('nav'); $('#menu').setAttribute('aria-expanded', 'false'); }
-$('#menu').onclick = navOpen; $('#veil').onclick = navClose; $('#find2').onclick = palOpen;
-$('#skip').onclick = e => { e.preventDefault(); $('#main').focus(); };
+$('#find2').onclick = palOpen;
 
 // ---------- 总览 ----------
 function pageHome() {
   const p = h('div.page.wide'), done = DATA.ch.reduce((a, c) => a + chDone(c), 0), all = DATA.ch.reduce((a, c) => a + c.secs.length, 0), ok = DATA.qs.filter(q => st.q[q.id] && st.q[q.id].ok).length;
-  p.append(h('a.exambar', { href: EXAM, html: `<b>考前精简版</b><span>第 6、9 章不考，只留要背的考点、常用函数和 11 题模拟卷</span>${ic('next')}` }));
   p.append(h('div.hero', null,
-    h('div', null, h('h1', null, '课堂测试考的是读代码、写结果'), h('p.lead', { html: '课程安排的第 15 讲是“课堂小测试（阅读代码分析结果）”，占总评 25%；课件里没有提到另外的期末笔试。下面这道是第 4 章 PPT 第 74 页的原题，点“下一步”看每一行怎样改变内存。' })),
+    h('div', null, h('h1', null, '课堂测试考的是读代码、写结果'), h('p.lead', { html: '下面这道是第 4 章 PPT 第 74 页的原题，点“下一步”看每一行怎样改变内存。' })),
     codeBlock('pc', { mode: 'step', at: 11 }),
-    h('div.facts', { html: [['25%', '课堂测试占总评，出自第 0 章第 7 页'], ['读代码写结果', '第 15 讲的题型，出自第 0 章第 5 页'], [`${done} / ${all} 节`, '已标记学会的知识点'], [`${ok} / ${DATA.qs.length} 题`, '已经做对的题目']].map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('') }),
+    h('div.facts', { html: [[`${done} / ${all} 节`, '已标记学会的知识点'], [`${ok} / ${DATA.qs.length} 题`, '已经做对的题目']].map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('') }),
     h('div.row', null, h('a.bt.pri', { href: '#ch1' }, done ? '继续学习' : '从第 1 章开始'), h('a.bt', { href: '#mock' }, '做 PPT 原题卷'), h('a.bt', { href: '#bank' }, '打开题库'))));
   const nextCh = DATA.ch.find(c => chDone(c) < c.secs.length); if (done && nextCh) $('.bt.pri', p).href = `#ch${nextCh.n}-${nextCh.secs.findIndex((_, i) => !st.sec[secKey(nextCh.n, i)])}`;
 
@@ -1109,7 +1114,7 @@ function pageCh(n, sec, cid) {
     const body = h('div.prose', { html: s.h }), k = secKey(n, i);
     const b = bt('', () => { st.sec[k] ? delete st.sec[k] : st.sec[k] = 1; save(); lab(); paint(); side(curNav); }, '', 'tick');
     const lab = () => { b.innerHTML = ic('tick') + (st.sec[k] ? '已学会' : '标记为学会'); b.classList.toggle('on', !!st.sec[k]); b.setAttribute('aria-pressed', String(!!st.sec[k])); }; lab();
-    p.append(h('section.sec', { id: `ch${n}-${i}` }, h('header', null, h('h2', null, s.t), h('div.meta', null, s.p && h('span', null, s.p), s.star && h('span.tag', null, '重点'))), body, h('div.done-row', null, b)));
+    p.append(h('section.sec', { id: `ch${n}-${i}` }, h('header', null, h('h2', null, s.t), h('div.meta', null, s.p && h('span', null, s.p), s.star && h('mark', null, '重点'))), body, h('div.done-row', null, b)));
     $$('.code', body).forEach(e => e.replaceWith(codeBlock(e.dataset.c)));
     $$('.quick', body).forEach(quickInit);
     $$('.demo', body).forEach(demoInit);
@@ -1203,8 +1208,8 @@ function pageMock() {
   if (!ex) {
     p.append(h('h1', null, '模拟测试'), h('p.lead', null, '整套做完再看结果，和课堂测试一样在纸上推，再把输出敲进来。PPT 没有写测试的题数和时长，这里的 12 题是我定的。'),
       h('div.chs', { style: 'margin-top:28px' },
-        h('button.ch', { type: 'button', style: 'text-align:left', onclick: () => startExam('PPT 原题卷', PPTSET), html: `${ic('list').replace('<svg', '<svg width="16" height="16" style="margin-top:6px"')}<b>PPT 原题卷</b><p>第 1 到第 5 章课件里的 12 道代码题，题目固定。</p>` }),
-        h('button.ch', { type: 'button', style: 'text-align:left', onclick: () => startExam('随机卷', randomPaper()), html: `${ic('redo').replace('<svg', '<svg width="16" height="16" style="margin-top:6px"')}<b>随机卷</b><p>按章节比例从题库抽 12 道，优先抽没做过的和做错过的。</p>` })));
+        h('button.ch', { type: 'button', style: 'text-align:left', onclick: () => startExam('PPT 原题卷', PPTSET), html: `${ic('list').replace('<svg', '<svg width="16" height="16" style="margin-top:5px"')}<b>PPT 原题卷</b><p>第 1 到第 5 章课件里的 12 道代码题，题目固定。</p>` }),
+        h('button.ch', { type: 'button', style: 'text-align:left', onclick: () => startExam('随机卷', randomPaper()), html: `${ic('redo').replace('<svg', '<svg width="16" height="16" style="margin-top:5px"')}<b>随机卷</b><p>按章节比例从题库抽 12 道，优先抽没做过的和做错过的。</p>` })));
     if (st.hist.length) p.append(h('section.blk', null, h('h2', { style: 'margin-bottom:12px' }, '历次成绩'), h('div.scroll', { html: `<table><thead><tr><th>试卷</th><th>得分</th><th>用时</th><th>日期</th></tr></thead><tbody>${st.hist.slice(-10).reverse().map(x => `<tr><td>${esc(x.name)}</td><td>${x.ok} / ${x.n}</td><td>${mmss(x.ms)}</td><td>${new Date(x.t).toLocaleDateString('zh-CN')}</td></tr>`).join('')}</tbody></table>` })));
     return p;
   }
@@ -1257,7 +1262,7 @@ $('#pal-in').oninput = palDraw;
 $('#pal-in').onkeydown = e => { if (e.key === 'ArrowDown') { palMove(1); e.preventDefault(); } else if (e.key === 'ArrowUp') { palMove(-1); e.preventDefault(); } else if (e.key === 'Enter') { palGo(palSel); e.preventDefault(); } };
 $('#pal-list').onclick = e => { const b = e.target.closest('button'); if (b) palGo(+b.dataset.i); };
 $('#pal').onclick = e => { if (e.target === $('#pal')) $('#pal').close(); };
-addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('#pal').open ? $('#pal').close() : palOpen(); } if (e.key === 'Escape') navClose(); });
+addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('#pal').open ? $('#pal').close() : palOpen(); } });
 
 // ---------- 路由 ----------
 let curNav = 'home';

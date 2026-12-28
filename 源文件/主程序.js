@@ -3,7 +3,6 @@ const secKey = (n, i) => n + '-' + i;
 const chDone = c => c.secs.filter((_, i) => st.sec[secKey(c.n, i)]).length;
 const chQs = n => DATA.qs.filter(q => q.ch === n);
 const badQs = () => DATA.qs.filter(q => st.q[q.id] && st.q[q.id].bad);
-const ring = p => `<svg class="ring${p >= 1 ? ' full' : ''}" viewBox="0 0 16 16" aria-hidden="true"><circle class="a" cx="8" cy="8" r="6"/>${p > 0 ? `<circle class="b" cx="8" cy="8" r="6" stroke-dasharray="${(37.7 * p).toFixed(1)} 40"/>` : ''}</svg>`;
 const PPTSET = ['p1-rev', 'p1-bit', 'p2-lolli', 'p2-shallow', 'p2-swap', 'p3-abc', 'p3-madoffg', 'p4-ref', 'p4-cf', 'p4-pc', 'p5-first2', 'p5-first0'];
 const tmp = h('div');
 // 从各章正文里抽出提示框
@@ -26,24 +25,18 @@ function side(cur) {
     h('a.nv.exam', { href: EXAM, html: ic('next') + '<span>考前精简版</span>' }),
     ...NAV.map(([id, i, t]) => nv(id, ic(i), t, id === 'mistakes' ? bad : id === 'mock' && st.exam && !st.exam.end ? '进行中' : 0)),
     h('h2', null, '章节'), ...DATA.ch.map(c => nv('ch' + c.n, ring(chDone(c) / c.secs.length), `${c.n}. ${c.title}`)),
-    h('div.foot', null, h('a.nv', { href: GITHUB, target: '_blank', rel: 'noopener', html: ic('github') + '<span>GitHub 主页</span>' }), h('button.nv', { type: 'button', style: 'width:100%', onclick: theme, html: ic('theme') + `<span>${{ '': '跟随系统', light: '浅色', dark: '深色' }[st.theme]}外观</span>` })));
+    sideFoot());
   $$('#side a').forEach(a => a.addEventListener('click', navClose));
 }
-function applyTheme() { const r = document.documentElement; if (st.theme) r.dataset.theme = st.theme; }
-function theme() { st.theme = { '': 'light', light: 'dark', dark: '' }[st.theme]; if (!st.theme) delete document.documentElement.dataset.theme; applyTheme(); save(); side(curNav); }
-function navOpen() { document.body.classList.add('nav'); $('#menu').setAttribute('aria-expanded', 'true'); $('#side a').focus(); }
-function navClose() { document.body.classList.remove('nav'); $('#menu').setAttribute('aria-expanded', 'false'); }
-$('#menu').onclick = navOpen; $('#veil').onclick = navClose; $('#find2').onclick = palOpen;
-$('#skip').onclick = e => { e.preventDefault(); $('#main').focus(); };
+$('#find2').onclick = palOpen;
 
 // ---------- 总览 ----------
 function pageHome() {
   const p = h('div.page.wide'), done = DATA.ch.reduce((a, c) => a + chDone(c), 0), all = DATA.ch.reduce((a, c) => a + c.secs.length, 0), ok = DATA.qs.filter(q => st.q[q.id] && st.q[q.id].ok).length;
-  p.append(h('a.exambar', { href: EXAM, html: `<b>考前精简版</b><span>第 6、9 章不考，只留要背的考点、常用函数和 11 题模拟卷</span>${ic('next')}` }));
   p.append(h('div.hero', null,
-    h('div', null, h('h1', null, '课堂测试考的是读代码、写结果'), h('p.lead', { html: '课程安排的第 15 讲是“课堂小测试（阅读代码分析结果）”，占总评 25%；课件里没有提到另外的期末笔试。下面这道是第 4 章 PPT 第 74 页的原题，点“下一步”看每一行怎样改变内存。' })),
+    h('div', null, h('h1', null, '课堂测试考的是读代码、写结果'), h('p.lead', { html: '下面这道是第 4 章 PPT 第 74 页的原题，点“下一步”看每一行怎样改变内存。' })),
     codeBlock('pc', { mode: 'step', at: 11 }),
-    h('div.facts', { html: [['25%', '课堂测试占总评，出自第 0 章第 7 页'], ['读代码写结果', '第 15 讲的题型，出自第 0 章第 5 页'], [`${done} / ${all} 节`, '已标记学会的知识点'], [`${ok} / ${DATA.qs.length} 题`, '已经做对的题目']].map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('') }),
+    h('div.facts', { html: [[`${done} / ${all} 节`, '已标记学会的知识点'], [`${ok} / ${DATA.qs.length} 题`, '已经做对的题目']].map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('') }),
     h('div.row', null, h('a.bt.pri', { href: '#ch1' }, done ? '继续学习' : '从第 1 章开始'), h('a.bt', { href: '#mock' }, '做 PPT 原题卷'), h('a.bt', { href: '#bank' }, '打开题库'))));
   const nextCh = DATA.ch.find(c => chDone(c) < c.secs.length); if (done && nextCh) $('.bt.pri', p).href = `#ch${nextCh.n}-${nextCh.secs.findIndex((_, i) => !st.sec[secKey(nextCh.n, i)])}`;
 
@@ -68,7 +61,7 @@ function pageCh(n, sec, cid) {
     const body = h('div.prose', { html: s.h }), k = secKey(n, i);
     const b = bt('', () => { st.sec[k] ? delete st.sec[k] : st.sec[k] = 1; save(); lab(); paint(); side(curNav); }, '', 'tick');
     const lab = () => { b.innerHTML = ic('tick') + (st.sec[k] ? '已学会' : '标记为学会'); b.classList.toggle('on', !!st.sec[k]); b.setAttribute('aria-pressed', String(!!st.sec[k])); }; lab();
-    p.append(h('section.sec', { id: `ch${n}-${i}` }, h('header', null, h('h2', null, s.t), h('div.meta', null, s.p && h('span', null, s.p), s.star && h('span.tag', null, '重点'))), body, h('div.done-row', null, b)));
+    p.append(h('section.sec', { id: `ch${n}-${i}` }, h('header', null, h('h2', null, s.t), h('div.meta', null, s.p && h('span', null, s.p), s.star && h('mark', null, '重点'))), body, h('div.done-row', null, b)));
     $$('.code', body).forEach(e => e.replaceWith(codeBlock(e.dataset.c)));
     $$('.quick', body).forEach(quickInit);
     $$('.demo', body).forEach(demoInit);
@@ -162,8 +155,8 @@ function pageMock() {
   if (!ex) {
     p.append(h('h1', null, '模拟测试'), h('p.lead', null, '整套做完再看结果，和课堂测试一样在纸上推，再把输出敲进来。PPT 没有写测试的题数和时长，这里的 12 题是我定的。'),
       h('div.chs', { style: 'margin-top:28px' },
-        h('button.ch', { type: 'button', style: 'text-align:left', onclick: () => startExam('PPT 原题卷', PPTSET), html: `${ic('list').replace('<svg', '<svg width="16" height="16" style="margin-top:6px"')}<b>PPT 原题卷</b><p>第 1 到第 5 章课件里的 12 道代码题，题目固定。</p>` }),
-        h('button.ch', { type: 'button', style: 'text-align:left', onclick: () => startExam('随机卷', randomPaper()), html: `${ic('redo').replace('<svg', '<svg width="16" height="16" style="margin-top:6px"')}<b>随机卷</b><p>按章节比例从题库抽 12 道，优先抽没做过的和做错过的。</p>` })));
+        h('button.ch', { type: 'button', style: 'text-align:left', onclick: () => startExam('PPT 原题卷', PPTSET), html: `${ic('list').replace('<svg', '<svg width="16" height="16" style="margin-top:5px"')}<b>PPT 原题卷</b><p>第 1 到第 5 章课件里的 12 道代码题，题目固定。</p>` }),
+        h('button.ch', { type: 'button', style: 'text-align:left', onclick: () => startExam('随机卷', randomPaper()), html: `${ic('redo').replace('<svg', '<svg width="16" height="16" style="margin-top:5px"')}<b>随机卷</b><p>按章节比例从题库抽 12 道，优先抽没做过的和做错过的。</p>` })));
     if (st.hist.length) p.append(h('section.blk', null, h('h2', { style: 'margin-bottom:12px' }, '历次成绩'), h('div.scroll', { html: `<table><thead><tr><th>试卷</th><th>得分</th><th>用时</th><th>日期</th></tr></thead><tbody>${st.hist.slice(-10).reverse().map(x => `<tr><td>${esc(x.name)}</td><td>${x.ok} / ${x.n}</td><td>${mmss(x.ms)}</td><td>${new Date(x.t).toLocaleDateString('zh-CN')}</td></tr>`).join('')}</tbody></table>` })));
     return p;
   }
@@ -216,7 +209,7 @@ $('#pal-in').oninput = palDraw;
 $('#pal-in').onkeydown = e => { if (e.key === 'ArrowDown') { palMove(1); e.preventDefault(); } else if (e.key === 'ArrowUp') { palMove(-1); e.preventDefault(); } else if (e.key === 'Enter') { palGo(palSel); e.preventDefault(); } };
 $('#pal-list').onclick = e => { const b = e.target.closest('button'); if (b) palGo(+b.dataset.i); };
 $('#pal').onclick = e => { if (e.target === $('#pal')) $('#pal').close(); };
-addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('#pal').open ? $('#pal').close() : palOpen(); } if (e.key === 'Escape') navClose(); });
+addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('#pal').open ? $('#pal').close() : palOpen(); } });
 
 // ---------- 路由 ----------
 let curNav = 'home';

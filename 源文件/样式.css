@@ -28,6 +28,8 @@ pre{margin:0;font-size:14px;line-height:1.65;tab-size:4}
 kbd{font-size:12px;border:1px solid var(--line2);border-radius:4px;padding:0 5px;color:var(--ink3);background:var(--bg)}
 img{max-width:100%}
 .skip{position:fixed;left:12px;top:-60px;z-index:60;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:6px}.skip:focus{top:12px}
+/* 全站唯一的标注：重点用红色下划线 */
+mark{background:none;color:inherit;text-decoration:underline 2px var(--red);text-underline-offset:.3em;text-decoration-skip-ink:none}mark code{background:none;padding:0}.meta mark{color:var(--ink);font-weight:500}
 .muted{color:var(--ink3)}.small{font-size:14px}
 
 /* 侧栏 */
@@ -156,7 +158,7 @@ aside.trap code,aside.tip code{background:light-dark(#0000000d,#ffffff14)}
 .list{border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .list>h3{font-size:14px;font-weight:500;background:var(--bg2);padding:8px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}.list>h3 span{color:var(--ink3);font-weight:400}.list>*+h3{border-top:1px solid var(--line)}
 .it{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 16px;color:var(--ink);font-size:14.5px;width:100%;text-align:left;line-height:1.4}.it+.it{border-top:1px solid var(--line)}a.it:hover,button.it:hover{background:var(--bg2);text-decoration:none}
-.it svg{width:16px;height:16px;flex:none;color:var(--ink3)}.it .ok{color:var(--ok)}.it .no{color:var(--red)}.it .t{flex:1;overflow:hidden;text-overflow:ellipsis}.it .x{color:var(--ink3);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42%;text-align:right}
+.it span:has(>svg){display:flex;flex:none}.it svg{width:16px;height:16px;flex:none;color:var(--ink3)}.it .ok{color:var(--ok)}.it .no{color:var(--red)}.it .t{flex:1;overflow:hidden;text-overflow:ellipsis}.it .x{color:var(--ink3);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42%;text-align:right}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 16px;align-items:center}.filters select{font-size:14px;min-height:36px;padding:4px 8px}.filters .cnt{margin-left:auto;font-size:14px;color:var(--ink3)}
 .lv{display:inline-flex;gap:2px;align-items:flex-end;height:12px;flex:none}.lv i{width:3px;background:var(--line2);border-radius:1px}.lv i:nth-child(1){height:5px}.lv i:nth-child(2){height:8px}.lv i:nth-child(3){height:12px}.lv i.on{background:var(--ink2)}
 
@@ -175,10 +177,9 @@ aside.trap code,aside.tip code{background:light-dark(#0000000d,#ffffff14)}
 .score{font-size:52px;font-weight:600;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}.score small{font-size:20px;color:var(--ink3);font-weight:400;letter-spacing:0}
 
 /* 总览 */
-.exambar{display:flex;align-items:center;gap:4px 14px;margin-bottom:32px;padding:14px 18px;border-radius:10px;background:light-dark(#ffe43d,#4a4212);color:var(--ink);font-size:15px;line-height:1.5}.exambar b{flex:none;font-weight:600}.exambar span{flex:1;min-width:0}.exambar svg{width:18px;height:18px;flex:none}.exambar:hover{text-decoration:none;background:light-dark(#fbd91f,#5a5118)}
-#side .exam{background:light-dark(#ffe43d,#4a4212);color:var(--ink);font-weight:500;margin-bottom:6px}#side .exam:hover{background:light-dark(#fbd91f,#5a5118)}
+#side .exam{border:1px solid var(--ink);color:var(--ink);font-weight:500;margin-bottom:6px}
 .hero{display:grid;gap:28px}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:10px}.facts>div{padding:14px 18px}.facts>div+div{border-left:1px solid var(--line)}.facts b{display:block;font-size:20px;letter-spacing:-.01em;line-height:1.4}.facts span{font-size:13.5px;color:var(--ink3);line-height:1.5;display:block}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:10px}.facts>div{padding:14px 18px}.facts>div+div{border-left:1px solid var(--line)}.facts b{display:block;font-size:20px;letter-spacing:-.01em;line-height:1.4}.facts span{font-size:13.5px;color:var(--ink3);line-height:1.5;display:block}
 .blk{margin-top:56px}.blk>h2{margin-bottom:6px}.blk>p{color:var(--ink2);margin-bottom:18px;max-width:44em}
 .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}.steps>div{padding:14px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.65}.steps>div>b:first-child{display:block}
 .chs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ch{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;padding:16px;border:1px solid var(--line);border-radius:10px;color:var(--ink);align-content:start}.ch:hover{border-color:var(--ink3);text-decoration:none}.ch .ring{margin-top:5px}.ch b{font-size:15.5px}.ch p{grid-column:2;font-size:14px;color:var(--ink2);line-height:1.6}.ch small{grid-column:2;font-size:13px;color:var(--ink3);margin-top:4px}
@@ -212,7 +213,6 @@ html{scroll-padding-top:68px}
 body.nav #side{transform:none;visibility:visible}body.nav #veil{display:block;position:fixed;inset:0;background:#0006;z-index:35}
 main{margin-left:0;padding:28px 16px 96px}
 .exbar{top:52px}.eq{scroll-margin-top:130px}
-.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts>div:nth-child(3){border-left:0}.facts>div:nth-child(n+3){border-top:1px solid var(--line)}
 .bt,.seg button,.ans{min-height:40px}.st-bar .ib{width:42px;height:42px}}
-@media(max-width:600px){.exambar{flex-wrap:wrap}.exambar b{flex:1}.exambar svg{order:1}.exambar span{order:2;flex:0 0 100%}.chs,.steps{grid-template-columns:minmax(0,1fr)}.quick li{grid-template-columns:minmax(0,1fr)}.it .x{display:none}.blk{margin-top:44px}.sec{margin-top:36px;padding-top:36px}.cb>header .seg{order:3}th,td{padding-right:12px}.prose .scroll table{min-width:480px}}
+@media(max-width:600px){.chs,.steps{grid-template-columns:minmax(0,1fr)}.quick li{grid-template-columns:minmax(0,1fr)}.it .x{display:none}.blk{margin-top:44px}.sec{margin-top:36px;padding-top:36px}.cb>header .seg{order:3}th,td{padding-right:12px}.prose .scroll table{min-width:480px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

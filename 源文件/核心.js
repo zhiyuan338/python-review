@@ -18,6 +18,7 @@ function h(tag, props, ...kids) {
 function add(e, kids) { for (const k of [].concat(kids)) { if (k == null || k === false) continue; Array.isArray(k) ? add(e, k) : e.append(k); } return e; }
 const svg = (inner, vb = '0 0 16 16', extra = '') => `<svg viewBox="${vb}" ${extra} aria-hidden="true">${inner}</svg>`;
 const IC = {
+  fn: '<path d="M6 3C4 3 5 7.6 3 8c2 .4 1 5 3 5M10 3c2 0 1 4.6 3 5-2 .4-1 5-3 5"/>',
   github: '<path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" fill="currentColor" stroke="none"/>',
   home: '<path d="M2.5 7 8 2.5 13.5 7v6.5h-4V10h-3v3.5h-4z"/>', list: '<path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01"/>',
   clock: '<circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/>', redo: '<path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3"/>', warn: '<path d="M8 2.5 14 13H2zM8 6.5v3M8 11.3h.01"/>',
@@ -356,3 +357,14 @@ function qReview(q) {
 }
 const lvl = n => `<span class="lv" title="难度 ${n} / 3" role="img" aria-label="难度 ${n}">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
 const stat = q => { const r = st.q[q.id]; return !r ? `<span title="没做过">${ic('todo')}</span>` : r.ok ? `<span class="ok" title="做对了">${ic('ok')}</span>` : `<span class="no" title="做错了">${ic('no')}</span>`; };
+
+// ---------- 侧栏和外观（两个版本共用，各自提供 side() 和 curNav） ----------
+const ring = p => `<svg class="ring${p >= 1 ? ' full' : ''}" viewBox="0 0 16 16" aria-hidden="true"><circle class="a" cx="8" cy="8" r="6"/>${p > 0 ? `<circle class="b" cx="8" cy="8" r="6" stroke-dasharray="${(37.7 * p).toFixed(1)} 40"/>` : ''}</svg>`;
+const sideFoot = () => h('div.foot', null, h('a.nv', { href: GITHUB, target: '_blank', rel: 'noopener', html: ic('github') + '<span>GitHub 主页</span>' }), h('button.nv', { type: 'button', style: 'width:100%', onclick: theme, html: ic('theme') + `<span>${{ '': '跟随系统', light: '浅色', dark: '深色' }[st.theme]}外观</span>` }));
+function applyTheme() { const r = document.documentElement; if (st.theme) r.dataset.theme = st.theme; }
+function theme() { st.theme = { '': 'light', light: 'dark', dark: '' }[st.theme]; if (!st.theme) delete document.documentElement.dataset.theme; applyTheme(); save(); side(curNav); }
+function navOpen() { document.body.classList.add('nav'); $('#menu').setAttribute('aria-expanded', 'true'); $('#side a').focus(); }
+function navClose() { document.body.classList.remove('nav'); $('#menu').setAttribute('aria-expanded', 'false'); }
+$('#menu').onclick = navOpen; $('#veil').onclick = navClose;
+$('#skip').onclick = e => { e.preventDefault(); $('#main').focus(); };
+addEventListener('keydown', e => { if (e.key === 'Escape') navClose(); });

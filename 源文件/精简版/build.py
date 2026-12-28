@@ -12,7 +12,7 @@ OUT = OLD.parent / 'Python考前精简版.html'
 ns = {'__file__': str(OLD / 'build.py'), '__name__': 'old_build'}
 exec(compile((OLD / 'build.py').read_text('utf-8').split('# ---------- 主流程 ----------')[0], 'build.py', 'exec'), ns)
 _inline = ns['inline']
-def inline(s): return re.sub(r'==(?=\S)(.+?)(?<=\S)==(?!=)', r'<mark>\1</mark>', _inline(s))   # ==重点== → 荧光笔
+def inline(s): return re.sub(r'==(?=\S)(.+?)(?<=\S)==(?!=)', r'<mark>\1</mark>', _inline(s))   # ==重点== → 红色下划线
 def guard(s):                                                                                   # 代码里的 == 不参与
     keep = []
     def hold(m): keep.append(m.group(0)); return f'\x03{len(keep)-1}\x03'
