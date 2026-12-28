@@ -1,0 +1,52 @@
+name: Build and deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Python 版本读取 .python-version；示例代码会真实运行，答案不符时构建失败
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Build full version
+        run: uv run --no-project python -X utf8 源文件/build.py
+      - name: Build exam version
+        run: uv run --no-project python -X utf8 源文件/精简版/build.py
+      - name: Assemble site
+        run: |
+          mkdir -p _site/exam
+          cp Python期末复习平台.html _site/index.html
+          cp Python考前精简版.html _site/exam/index.html
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish site
+        id: publish
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,20 @@
+s.title() ;; 每个单词首字母大写，其余小写 ;; 'hello world'.title()
+s.isalpha()　isdigit()　isspace() ;; 是否全是字母 / 数字 / 空白 ;; '520'.isdigit(), 'a1'.isalpha()
+s.startswith(x)　endswith(x) ;; 是否以 x 开头 / 结尾 ;; 'test.py'.endswith('.py')
+ord(c)　chr(n) ;; 字符转编码 / 编码转字符 ;; ord('A'), chr(66)
+bin(n)　hex(n) ;; 转成二进制 / 十六进制字符串 ;; bin(5), hex(60)
+int(s, 16) ;; 把十六进制字符串转成整数 ;; int('3C', 16)
+type(x)　id(x) ;; 数据类型 / 对象的地址 ;; type(3.0)
+对象.__dict__ ;; 这个对象所有实例变量组成的字典
+@staticmethod ;; 静态函数：没有 self，用类名调用
+random.randint(a, b) ;; 随机整数，两端都包含
+time.sleep(n) ;; 当前线程停 n 秒
+re.findall(模式, s) ;; 找出所有匹配，返回字符串列表 ;; import re; re.findall(r'\d+', 'a12b3')
+re.split(模式, s) ;; 用匹配到的部分切开字符串 ;; import re; re.split('[^a-z]+', 'ab, cd')
+os.path.join(p, q) ;; 把目录名和文件名拼成路径
+os.path.basename(p)　dirname(p) ;; 只取文件名 / 只取目录
+os.listdir(p) ;; 列出目录下的所有名字，返回列表
+f.seek(n)　f.tell() ;; 移动 / 查看读写指针的位置
+b.decode('UTF-8') ;; 把字节转成字符串 ;; b'hi'.decode('UTF-8')
+threading.RLock() ;; 创建一把互斥锁
+threading.Semaphore(n) ;; 创建信号量，初值 n

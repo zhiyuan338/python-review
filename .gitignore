@@ -1,0 +1,13 @@
+# 核对用的输出和部署目录
+运行结果.txt
+_site/
+
+__pycache__/
+.venv/
+.DS_Store
+
+# 凭据一律不进仓库
+.env
+.env.*
+*.pem
+*.key
