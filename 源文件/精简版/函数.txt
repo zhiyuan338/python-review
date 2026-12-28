@@ -28,15 +28,15 @@ L.sort()　L.reverse() ;; 就地排序、就地反转 ;; 改原 ;; L = [3, 1, 2]
 # 列表：不改原列表
 b = a ;; 没有复制！两个名字指向同一个列表 ;; 同一个 ;; a = [1, 2]; b = a; b.append(3); a
 L.copy()　L[:] ;; 新建一个列表，但只复制最外层 ;; 新值 ;; a = [1, 2]; b = a.copy(); b.append(3); a
-L.index(x) ;; x 首次出现的下标，没有就报 ValueError ;; 新值 ;; [10, 20, 30].index(20)
+L.index(x) ;; x 首次出现的下标 ;; 新值 ;; [10, 20, 30].index(20)
 L.count(x) ;; x 出现几次 ;; 新值 ;; [1, 2, 1].count(1)
 # 集合与字典
 set(x) ;; 变成集合，自动去重；空集合写 set() ;; 新值 ;; len(set('hello'))
 s.add(x) ;; 加入一个元素，已有就不变 ;; 改原 ;; s = {1, 2}; s.add(2); len(s)
-s.remove(x)　s.discard(x) ;; 删除；找不到时 remove 报 KeyError，discard 不报错 ;; 改原 ;; s = {1, 2}; s.discard(9); s.remove(9)
+s.remove(x)　s.discard(x) ;; 删除一个元素；元素不存在时 discard 什么也不做 ;; 改原 ;; s = {1, 2}; s.discard(9); s.remove(1); print(s)
 a | b　a & b ;; 并集、交集 ;; 新值 ;; {1, 2} | {2, 3}, {1, 2} & {2, 3}
 a - b　a ^ b ;; 差集、对称差（只在其中一个里） ;; 新值 ;; {1, 2} - {2, 3}, {1, 2} ^ {2, 3}
-D[k] ;; 按键取值，键不存在报 KeyError ;; 新值 ;; D = {'a': 1}; D['b']
+D[k] ;; 按键取值 ;; 新值 ;; D = {'a': 1}; D['a']
 D[k] = v ;; 键存在就修改，不存在就新增 ;; 改原 ;; D = {'a': 1, 'b': 2}; D['a'] = 9; D
 k in D ;; 只看键，不看值 ;; 新值 ;; 1 in {'a': 1}
 for k in D ;; 按插入顺序依次得到键 ;; 新值 ;; [k for k in {'b': 1, 'a': 2}]
@@ -52,7 +52,7 @@ Parent.__init__(self, n) ;; 手动执行父类的构造函数，self 还是当�
 # 异常
 try … except E ;; try 里一出错就跳到第一个匹配的 except ;; 语句
 finally ;; 无论出不出错、有没有 return，都要执行 ;; 语句
-assert 条件, 提示 ;; 条件为假就抛出 AssertionError ;; 语句 ;; assert 1 > 2, 'no'
+assert 条件, 提示 ;; 条件成立就往下走；不成立就抛出异常，跳到 except ;; 语句 ;; 
 # 文件
 open(名, 'r')　'w'　'a' ;; 只读；清空后写；在末尾追加 ;; 语句
 f.read() ;; 从当前位置读到末尾，得到一个大字符串 ;; 新值

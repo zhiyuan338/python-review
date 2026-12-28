@@ -60,7 +60,6 @@ function pageHome() {
       ['一个变量一列，一次变化一行', '不要在脑子里跑循环。字符串先标好下标。'],
       ['看到等号先问一句', '是让<b>名字换指向</b>（<code>a = …</code>），还是<b>改对象本身</b>（<code>a[0] = …</code>、<code>append</code>、<code>self.x = …</code>）？'],
       ['类和对象各画一个框', '<code>self.x = …</code> 写进对象的框，<code>类名.x = …</code> 改类的框。'],
-      ['会报错就写到报错为止', '报错前的输出照样写，最后写上错误类型，如 <code>IndexError</code>。'],
       ['最后检查格式', '<code>/</code> 的结果有没有 .0？列表里的字符串有没有引号？逗号处有没有空格？']].map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('') })));
   p.append(h('section.wrap.blk.note', { html: '<h2>这份资料的依据</h2><p>考试范围和题型按老师课上的说明整理。课件里没有哪一页写着“真题”二字，“8 页真题”是我按标题认出来的：它们叫“阅读代码分析结果”“代码分析”，和第 0 章写的测试名称一致。哪些函数算“最常用”，也是我按课件里出现的情况划分的，如果老师给过名单，以名单为准。所有答案都由 Python 3.14 真实运行得出。</p>' }));
   return p;
@@ -203,7 +202,7 @@ function pageMock() {
     const weak = [...new Set(qs.filter((q, i) => !gs[i].ok).flatMap(q => q.pt ? [q.pt] : weakOf(q)))];
     p.append(h('div', { style: 'margin:16px 0 6px', html: `<div class="score">${gs.filter(g => g.ok).length} <small>/ ${qs.length} 题，用时 ${mmss(ex.end - ex.start)}</small></div>` }),
       h('p.lead', { style: 'margin-bottom:14px', html: weak.length ? '回头看这几个考点：' + weak.map(id => `<a href="#pt-${id}">${PT[id].t}</a>`).join('；') + '。' : '全对，可以换一套。' }));
-  } else p.append(h('p.lead', { style: 'margin-bottom:12px' }, '答案自动保存，刷新页面不会丢。会报错的题，最后一行写错误类型。'));
+  } else p.append(h('p.lead', { style: 'margin-bottom:12px' }, '答案自动保存，刷新页面不会丢。'));
   p.append(h('div.exbar', null, pins, fin ? null : time, fin ? null : hand, quit)); drawPins();
   qs.forEach((q, i) => {
     const { parts, get } = qBody(q, ex.ans[q.id], v => { if (fin) return; ex.ans[q.id] = v; save(); drawPins(); });

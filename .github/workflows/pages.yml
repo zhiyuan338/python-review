@@ -23,10 +23,15 @@ jobs:
           persist-credentials: false
       # Python 版本读取 .python-version；示例代码会真实运行，答案不符时构建失败
       - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: false
+      # 第 6 章的示例要真的打开 tkinter 窗口，所以用自带 tkinter 的 Python 和虚拟显示器
+      - name: Install virtual display
+        run: command -v xvfb-run || (sudo apt-get update -qq && sudo apt-get install -y -qq xvfb)
       - name: Build full version
-        run: uv run --no-project python -X utf8 源文件/build.py
+        run: xvfb-run -a uv run --managed-python --no-project python -X utf8 源文件/build.py
       - name: Build exam version
-        run: uv run --no-project python -X utf8 源文件/精简版/build.py
+        run: uv run --managed-python --no-project python -X utf8 源文件/精简版/build.py
       - name: Assemble site
         run: |
           mkdir -p _site/exam

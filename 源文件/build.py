@@ -1,7 +1,7 @@
 """构建复习平台：读取 内容/*.md → 真实运行每段代码 → 生成单个离线 HTML。
 用法：python -X utf8 build.py          （加 --dump 会把所有输出写到 运行结果.txt 供核对）
 """
-import sys, re, json, html, shlex, subprocess, pathlib, hashlib
+import os, sys, re, json, html, shlex, subprocess, pathlib, hashlib
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = pathlib.Path(__file__).parent
@@ -12,9 +12,12 @@ jobs, CODES, errors = [], {}, []
 # ---------- 运行代码 ----------
 def run(spec):
     p = subprocess.run([sys.executable, '-X', 'utf8', str(HERE / 'runner.py')], input=json.dumps(spec),
-                       capture_output=True, text=True, encoding='utf-8', timeout=40)
+                       capture_output=True, text=True, encoding='utf-8', timeout=40,
+                       env={**os.environ, 'PYTHONHASHSEED': '0'})
     if p.returncode: raise RuntimeError(p.stderr[-800:] + '\n' + spec['code'][:300])
-    return json.loads(p.stdout)
+    r = json.loads(p.stdout)
+    if re.match(r'(ModuleNotFoundError|ImportError|TclError|_tkinter)', r['err'] or ''): errors.append(f"运行环境不完整: {r['err']}\n  {spec['code'][:80]!r}")
+    return r
 
 def strip_in(s): return re.sub('\x01.*?\x02', '', s, flags=re.S)
 def unesc(s): return s.replace('\\n', '\n')

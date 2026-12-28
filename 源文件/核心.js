@@ -47,7 +47,7 @@ let toastT; function toast(t) { const e = $('#toast'); e.textContent = t; e.clas
 const DATA = JSON.parse($('#data').textContent);
 const Q = Object.fromEntries(DATA.qs.map(q => [q.id, q]));
 const KEY = 'python-jinjie-fuxi';
-const st = { sec: {}, q: {}, plan: {}, guess: true, theme: '', exam: null, hist: [] };
+const st = { sec: {}, q: {}, guess: true, theme: '', exam: null, hist: [] };
 try { Object.assign(st, JSON.parse(localStorage.getItem(KEY)) || {}); } catch { }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { } }
 
@@ -341,7 +341,7 @@ function qBody(q, val, onInput) {
   } else {
     const ta = h('textarea', { id: 'a-' + q.id, spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', rows: 4, value: val || '', placeholder: '一行输出写一行', oninput: e => { grow(e.target); onInput && onInput(e.target.value); } });
     const grow = t => { t.style.height = 'auto'; t.style.height = Math.max(112, t.scrollHeight + 2) + 'px'; }; setTimeout(() => ta.isConnected && grow(ta));
-    parts.push(h('div', null, h('label.lab', { for: 'a-' + q.id, style: 'display:block' }, '你的答案（如果会报错，最后一行写错误类型，例如 KeyError）'), ta)); get = () => ta.value; get.show = () => { ta.readOnly = true; }; get.el = ta;
+    parts.push(h('div', null, h('label.lab', { for: 'a-' + q.id, style: 'display:block' }, '你的答案'), ta)); get = () => ta.value; get.show = () => { ta.readOnly = true; }; get.el = ta;
   }
   return { parts, get };
 }

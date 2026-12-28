@@ -37,14 +37,6 @@ $('#menu').onclick = navOpen; $('#veil').onclick = navClose; $('#find2').onclick
 $('#skip').onclick = e => { e.preventDefault(); $('#main').focus(); };
 
 // ---------- 总览 ----------
-const PLAN = [
-  ['第 1 天', [['ch1', '第 1 章：整除取余、循环边界、位运算、局部变量'], ['ch2-1', '第 2 章前四节：字符串的下标、切片和不可变']]],
-  ['第 2 天', [['ch2-4', '第 2 章其余：列表引用与复制、元组、集合、字典'], ['bank', '题库里第 1、2 章的 PPT 原题']]],
-  ['第 3 天', [['ch3', '第 3 章：栈帧、参数传递、global'], ['ch4', '第 4 章：类变量与实例变量、继承时去哪里找']]],
-  ['第 4 天', [['ch5-3', '第 5 章：try / finally / assert 的执行路线'], ['mock', '做一遍 PPT 原题卷']]],
-  ['第 5 天', [['ch7-2', '第 7 章：读写模式、读写指针、正则表达式'], ['ch8-2', '第 8 章：join、锁、信号量的输出顺序'], ['ch6', '第 6 章快速过一遍，属性表不用背'], ['ch9-3', '第 9 章：TCP 两端的步骤、聊天程序、str 与 bytes']]],
-  ['第 6 天', [['mock', '两套随机卷，限时完成'], ['mistakes', '错题本清零'], ['traps', '把易错速查读一遍']]]
-];
 function pageHome() {
   const p = h('div.page.wide'), done = DATA.ch.reduce((a, c) => a + chDone(c), 0), all = DATA.ch.reduce((a, c) => a + c.secs.length, 0), ok = DATA.qs.filter(q => st.q[q.id] && st.q[q.id].ok).length;
   p.append(h('a.exambar', { href: EXAM, html: `<b>考前精简版</b><span>第 6、9 章不考，只留要背的考点、常用函数和 11 题模拟卷</span>${ic('next')}` }));
@@ -56,10 +48,7 @@ function pageHome() {
   const nextCh = DATA.ch.find(c => chDone(c) < c.secs.length); if (done && nextCh) $('.bt.pri', p).href = `#ch${nextCh.n}-${nextCh.secs.findIndex((_, i) => !st.sec[secKey(nextCh.n, i)])}`;
 
   p.append(h('section.blk', null, h('h2', null, '草稿纸上怎么做'), h('p', null, '每道题都能按同一套步骤来，不要在脑子里跑。平台里的“变量表”就是标准写法，做完可以对照。'),
-    h('div.steps', { html: [['先找执行起点', '<code>def</code> 和 <code>class</code> 只是定义，先跳过。找到最后那几行真正执行的代码，从那里开始。'], ['画一张变量表', '每个变量一列，每执行一行有变化就写一行。字符串先标好下标。'], ['遇到赋值先问一句', '这是让<b>名字换指向</b>（<code>a = …</code>），还是<b>改对象本身</b>（<code>a[0] = …</code>、<code>append</code>、<code>self.x = …</code>）？'], ['函数和类各画一个框', '同名变量在不同的框里互不相干。<code>self.x</code> 写进对象的框，<code>类名.x</code> 改类的框。'], ['写输出时逐字抄', '逗号带一个空格，<code>/</code> 的结果带小数点，列表里的字符串带引号，直接打印的不带。'], ['会报错就写到报错为止', '报错之前的输出照样写，最后写上错误类型，例如 <code>IndexError</code>。']].map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('') })));
-
-  p.append(h('section.blk', null, h('h2', null, '六天复习安排'), h('p', null, '没有写死日期：具体哪天考以老师通知为准。时间不够就保住第 2 到第 4 天，PPT 原题都集中在这几章。'),
-    h('div.plan', null, PLAN.map(([d, xs], i) => h('div.day', null, h('b', null, d), h('ul', null, xs.map(([to, t], j) => { const k = i + '-' + j; return h('li', null, h('label', null, h('input', { type: 'checkbox', checked: !!st.plan[k], onchange: e => { st.plan[k] = e.target.checked; save(); } }), h('span', null, t, ' ', h('a', { href: '#' + to }, '打开')))); })))))));
+    h('div.steps', { html: [['先找执行起点', '<code>def</code> 和 <code>class</code> 只是定义，先跳过。找到最后那几行真正执行的代码，从那里开始。'], ['画一张变量表', '每个变量一列，每执行一行有变化就写一行。字符串先标好下标。'], ['遇到赋值先问一句', '这是让<b>名字换指向</b>（<code>a = …</code>），还是<b>改对象本身</b>（<code>a[0] = …</code>、<code>append</code>、<code>self.x = …</code>）？'], ['函数和类各画一个框', '同名变量在不同的框里互不相干。<code>self.x</code> 写进对象的框，<code>类名.x</code> 改类的框。'], ['写输出时逐字抄', '逗号带一个空格，<code>/</code> 的结果带小数点，列表里的字符串带引号，直接打印的不带。']].map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('') })));
 
   p.append(h('section.blk', null, h('h2', null, '九章内容'), h('p', null, '标“重点”的小节最可能出题。第 6 章篇幅最长，但很难考成写输出。'),
     h('div.chs', { html: DATA.ch.map(c => `<a class="ch" href="#ch${c.n}">${ring(chDone(c) / c.secs.length)}<b>${c.n}. ${c.title}</b><p>${c.intro}</p><small>${c.secs.length} 节，${c.secs.filter(s => s.star).length} 个重点，${chQs(c.n).length} 道题</small></a>`).join('') })));

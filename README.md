@@ -2,7 +2,7 @@
 
 清华大学《Python 程序设计进阶》的复习网页，练的是读代码、写输出结果。
 
-- [完整版](https://zhiyuan338.github.io/python-review/)：九章内容、144 段代码、139 道题，带搜索、错题本和模拟卷。
+- [完整版](https://zhiyuan338.github.io/python-review/)：九章内容、144 段代码、136 道题，带搜索、错题本和模拟卷。
 - [考前精简版](https://zhiyuan338.github.io/python-review/exam/)：第 6、9 章不考，只留 18 个考点、56 个必背函数、20 个会读就行的函数和 11 题一套的模拟卷。
 
 代码可以逐步执行，看每一行改了栈和堆里的哪个框。写输出的题在浏览器里逐行判分。做题进度只存在你自己的浏览器里，两个版本分开保存。
@@ -32,7 +32,7 @@ uv run --no-project python -X utf8 源文件/精简版/build.py
 | `源文件/runner.py` | 真实运行每段代码，记录输出和执行过程 |
 | `源文件/核心.js`、`演示.js` | 两个版本共用的逐步执行、判分和互动演示 |
 
-每次推送到 `main`，[GitHub Actions](.github/workflows/pages.yml) 会重新运行全部代码并生成网页。运行结果和预期答案不一致时，构建失败，不会发布。
+每次推送到 `main`，[GitHub Actions](.github/workflows/pages.yml) 会重新运行全部代码并生成网页。运行结果和预期答案不一致，或者运行环境缺少模块时，构建失败，不会发布。
 
 ## 说明
 
